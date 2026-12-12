@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Operations Control Tower</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body>
+<header><a href="{{ url_for('dashboard') }}"><strong>Operations Control Tower</strong></a>
+<nav><a href="{{ url_for('new_task') }}">New task</a>
+<a href="{{ url_for('audit_page') }}">Audit log</a>
+<a href="{{ url_for('export_csv') }}">Export CSV</a></nav></header>
+<main>{% block content %}{% endblock %}</main>
+<footer>Local MVP. Drafts are never auto-sent — a human approves every follow-up.</footer>
+</body></html>

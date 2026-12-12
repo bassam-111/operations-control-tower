@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<h1>New task</h1>
+<form method="post" action="{{ url_for('create_task_form') }}" class="form">
+<label>Client *<input name="client" required></label>
+<label>Title *<input name="title" required></label>
+<label>Description<textarea name="description" rows="4"></textarea></label>
+<label>Owner<input name="owner"></label>
+<label>Due date (optional — leave blank if unclear, we never invent one)
+<input type="date" name="due_date"></label>
+<label>Priority hint<select name="priority_hint"><option value="">Auto (rules)</option>
+<option>Urgent</option><option>High</option><option>Normal</option><option>Low</option></select></label>
+<label>Internal notes (never shown in client drafts)
+<textarea name="internal_notes" rows="3"></textarea></label>
+<button>Create &amp; triage</button></form>
+{% endblock %}

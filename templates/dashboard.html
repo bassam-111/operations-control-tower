@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block content %}
+<h1>Dashboard — {{ total }} tasks</h1>
+<section class="cards">
+<div class="card"><h3>By status</h3>{% for k,v in by_status.items() %}<p>{{k}}: <strong>{{v}}</strong></p>{% endfor %}</div>
+<div class="card"><h3>By priority</h3>{% for k,v in by_priority.items() %}<p>{{k}}: <strong>{{v}}</strong></p>{% endfor %}</div>
+<div class="card"><h3>By SLA flag</h3>{% for k,v in by_flag.items() %}<p>{{k}}: <strong>{{v}}</strong></p>{% endfor %}</div>
+</section>
+<form method="get" class="filters">
+<select name="status"><option value="">All statuses</option>{% for s in ["Open","In Progress","Waiting","Done"] %}<option>{{s}}</option>{% endfor %}</select>
+<select name="priority"><option value="">All priorities</option>{% for p in ["Urgent","High","Normal","Low"] %}<option>{{p}}</option>{% endfor %}</select>
+<button>Filter</button></form>
+<table><tr><th>#</th><th>Client</th><th>Title</th><th>Category</th><th>Priority</th><th>Due</th><th>SLA</th><th>Status</th><th>Draft</th></tr>
+{% for t in tasks %}<tr>
+<td>{{t.id}}</td><td>{{t.client}}</td>
+<td><a href="{{ url_for('task_detail', task_id=t.id) }}">{{t.title}}</a>{% if t.needs_clarification %} <span class="warn">date unclear</span>{% endif %}</td>
+<td>{{t.category}}</td><td class="p-{{t.priority|lower}}">{{t.priority}}</td>
+<td>{{t.due_date or "—"}}</td><td>{{t.sla.flag}}</td><td>{{t.status}}</td><td>{{t.draft_status}}</td>
+</tr>{% else %}<tr><td colspan="9">No tasks yet. <a href="{{ url_for('new_task') }}">Create one</a> or run <code>python app.py --seed</code>.</td></tr>{% endfor %}
+</table>
+<h2>Import CSV</h2>
+<form method="post" action="{{ url_for('import_csv') }}" enctype="multipart/form-data">
+<input type="file" name="file" accept=".csv" required><button>Import</button></form>
+<p class="hint">Columns: client,title,description,owner,due_date,priority_hint,internal_notes</p>
+{% endblock %}

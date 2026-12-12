@@ -1,0 +1,81 @@
+text,category
+Please send the invoice for last month services,Billing
+The client is asking why they were charged twice,Billing
+Payment is overdue and finance needs a reminder sent,Billing
+Can you share a receipt for the bank transfer,Billing
+We need a revised quotation with lower pricing,Billing
+The refund has not reached the customer account yet,Billing
+Budget approval is pending for the extra cost,Billing
+Invoice number is missing from the purchase order,Billing
+They want the billing cycle changed to quarterly,Billing
+A duplicate charge appeared on their statement,Billing
+Please confirm the amount paid against this invoice,Billing
+The quote expired and needs new pricing,Billing
+Finance flagged an unpaid bill from March,Billing
+Send the proforma invoice before delivery,Billing
+The client disputes the service charge on the bill,Billing
+Remittance advice was shared but payment not reflected,Billing
+The login page keeps showing an error,Technical Support
+"Users cannot upload files, the app crashes",Technical Support
+Website is down and customers see a server error,Technical Support
+Password reset link is not working,Technical Support
+The dashboard sync failed again this morning,Technical Support
+A bug in the form blocks submissions,Technical Support
+Access permission was removed for the whole team,Technical Support
+Download report button throws an error,Technical Support
+The database connection keeps timing out,Technical Support
+Mobile app freezes on the home screen,Technical Support
+Email notifications stopped after the update,Technical Support
+The portal shows a blank page after login,Technical Support
+File upload size limit is rejecting documents,Technical Support
+Search is broken and returns no results,Technical Support
+Two factor codes are not arriving by sms,Technical Support
+The integration stopped syncing contacts overnight,Technical Support
+Client wants a revised proposal for the campaign,Client Request
+Customer asked for design changes on the landing page,Client Request
+Please prepare the monthly report for the client,Client Request
+Onboarding documents are needed for the new customer,Client Request
+Client feedback on the presentation needs action,Client Request
+They requested extra content for social media,Client Request
+A revision round is pending from the client side,Client Request
+Customer wants the deliverable in a different format,Client Request
+Client is asking for a status update on their project,Client Request
+New client needs account manager introduction,Client Request
+They want approval from client before we publish,Client Request
+Customer requested a demo of the new feature,Client Request
+Client asked to add two more pages to the website copy,Client Request
+The client wants creative options for the ad campaign,Client Request
+Feedback from the customer call needs a summary sent,Client Request
+Client requested training material for their staff,Client Request
+Please schedule a meeting with the vendor tomorrow,Scheduling
+Reschedule the call to next available slot,Scheduling
+Send a calendar invite for the review meeting,Scheduling
+Deadline reminder needs to go out today,Scheduling
+Book an appointment for the site visit,Scheduling
+The agenda for the weekly meeting is missing,Scheduling
+Follow up with them about the pending meeting,Scheduling
+Can we move the call to Friday afternoon,Scheduling
+Schedule the training session for new joiners,Scheduling
+Reminder for the submission deadline this week,Scheduling
+Book a room for the client workshop,Scheduling
+The interview slot needs confirmation by email,Scheduling
+Please add the follow-up call to the calendar,Scheduling
+Meeting notes and next meeting date to share,Scheduling
+Reschedule the demo as the client is travelling,Scheduling
+Set a reminder to chase the approval tomorrow,Scheduling
+Update the internal checklist for onboarding tasks,Internal Ops
+Team standup notes need to be documented,Internal Ops
+The office inventory list is outdated,Internal Ops
+Prepare the accounting summary for internal review,Internal Ops
+Shift rota for next week needs publishing,Internal Ops
+Vendor contract renewal process to document,Internal Ops
+Hiring shortlist needs internal discussion,Internal Ops
+Update the SOP for handling support tickets,Internal Ops
+Internal training session materials are ready,Internal Ops
+Process audit findings need action owners,Internal Ops
+Team capacity planning for the coming month,Internal Ops
+Office supplies order needs approval internally,Internal Ops
+Document the escalation process for the team,Internal Ops
+Internal summary of weekly operations to circulate,Internal Ops
+New joiner checklist and laptop allocation pending,Internal Ops
+Review the vendor performance sheet internally,Internal Ops

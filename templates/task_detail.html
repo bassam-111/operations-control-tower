@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block content %}
+<h1>#{{task.id}} {{task.title}}</h1>
+<p><strong>Client:</strong> {{task.client}} · <strong>Owner:</strong> {{task.owner or "—"}}
+· <strong>Category:</strong> {{task.category}} · <strong>Priority:</strong> {{task.priority}}
+(confidence {{task.confidence}}) · <strong>Status:</strong> {{task.status}}</p>
+<p><strong>Due:</strong> {{task.due_date or "not set"}}{% if task.needs_clarification %} <span class="warn">— ambiguous wording, clarification needed, no date invented</span>{% endif %}
+· <strong>SLA flag:</strong> {{task.sla.flag}} · age {{task.sla.age_hours}}h
+(first-response target {{task.sla.first_response_target_hours}}h,
+resolution target {{task.sla.resolution_target_hours}}h)</p>
+<p>{{task.description}}</p>
+{% if task.internal_notes %}<p class="internal"><strong>Internal notes (never in drafts):</strong> {{task.internal_notes}}</p>{% endif %}
+<form method="post" action="{{ url_for('set_status', task_id=task.id) }}">
+<select name="status">{% for s in ["Open","In Progress","Waiting","Done"] %}<option {% if task.status==s %}selected{% endif %}>{{s}}</option>{% endfor %}</select>
+<button>Update status</button></form>
+<h2>Follow-up draft — human approval required, never auto-sent</h2>
+{% if task.draft_text %}
+<p>Draft status: <strong>{{task.draft_status}}</strong></p>
+<form method="post" action="{{ url_for('draft_action', task_id=task.id, action='edit') }}">
+<textarea name="draft_text" rows="8" cols="70">{{task.draft_text}}</textarea><br>
+<button>Save edit (back to pending)</button></form>
+<form method="post" action="{{ url_for('draft_action', task_id=task.id, action='approve') }}" class="inline"><button>Approve</button></form>
+<form method="post" action="{{ url_for('draft_action', task_id=task.id, action='reject') }}" class="inline"><button>Reject</button></form>
+{% else %}
+<form method="post" action="{{ url_for('draft', task_id=task.id) }}"><button>Generate draft</button></form>
+{% endif %}
+<h2>Audit trail</h2>
+<ul>{% for a in audit %}<li>{{a.created_at}} — <strong>{{a.action}}</strong> {{a.detail}}</li>{% endfor %}</ul>
+{% endblock %}
