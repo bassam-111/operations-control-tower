@@ -50,8 +50,7 @@ browsing, filtering, audit log, and CSV export work, while intake, CSV
 import, and the human-approval step for follow-up drafts are disabled
 (write requests return 403). The demo database is SQLite on ephemeral
 hosting, so it resets to the seed data on every restart, and a free/cheap
-dyno sleeps when idle — the first request after a pause can take ~30
-seconds to wake. Run locally (above) for the full write workflow,
+dyno sleeps when idle — the first request after a pause can take up to about a minute to wake. Run locally (above) for the full write workflow,
 including approvals.
 
 ## Validation
