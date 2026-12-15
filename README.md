@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/bassam-111/operations-control-tower/actions/workflows/ci.yml/badge.svg)](https://github.com/bassam-111/operations-control-tower/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
-![Tests](https://img.shields.io/badge/tests-22%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-23%20passing-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-green)
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/bassam-111/operations-control-tower)
 
@@ -61,7 +61,7 @@ python -m pytest -q
 python eval.py
 ```
 
-- 22 tests cover triage, SLA, API, approval, CSV, and ML paths.
+- 23 tests cover triage, SLA, API, approval, CSV, and ML paths.
 - The evaluation uses a seeded 55/25 train-test split.
 - See `data/labelled_messages.csv` and `eval.py` for the complete method.
 
