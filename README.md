@@ -17,7 +17,7 @@ Built by Bassam Zafar (Operations Executive, BS Artificial Intelligence, COMSATS
 
 **Build:** a transparent Flask + SQLite application that preserves a human approval step instead of silently using AI-generated content.
 
-**Measured result:** on 80 fictional, labelled operations messages, a deliberately simple rules approach reached 96% accuracy and 96% macro-F1 versus 64% accuracy and 62% macro-F1 for TF-IDF + Logistic Regression.
+**Measured result:** on the 25-message held-out test split of 80 fictional, labelled operations messages (55 train / 25 test), a deliberately simple rules approach reached 96% accuracy and 96% macro-F1 versus 64% accuracy and 62% macro-F1 for TF-IDF + Logistic Regression.
 
 **Key lesson:** on a small domain-specific dataset, encoded operations rules can outperform a learned model. The result is a reproducible comparison, not a claim of production accuracy.
 
