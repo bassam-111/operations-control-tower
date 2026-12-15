@@ -4,6 +4,7 @@
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![Tests](https://img.shields.io/badge/tests-22%20passing-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-green)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/bassam-111/operations-control-tower)
 
 A local-first operations workflow that combines **task intake → rule-based triage → SLA/deadline flags → human-approved follow-up drafts → audit logging**.
 
