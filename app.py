@@ -131,6 +131,7 @@ def create_app(db_path: str | None = None) -> Flask:
     app = Flask(__name__)
     app.config["DB_PATH"] = db_path or os.environ.get(
         "OCT_DB", os.path.join(os.path.dirname(__file__), "control_tower.db"))
+    app.config["DEMO_MODE"] = os.environ.get("DEMO_MODE") == "1"
 
     def conn():
         return db.connect(app.config["DB_PATH"])
@@ -139,6 +140,16 @@ def create_app(db_path: str | None = None) -> Flask:
         task = dict(task)
         task["sla"] = sla_status(task)
         return task
+
+    @app.before_request
+    def demo_read_only():
+        if app.config.get("DEMO_MODE") and request.method not in (
+                "GET", "HEAD", "OPTIONS"):
+            msg = ("Read-only demo: changes are disabled. Run locally to "
+                   "try intake, CSV import, and approvals.")
+            if request.path.startswith("/api/"):
+                return jsonify(error=msg), 403
+            return Response(msg, status=403, mimetype="text/plain")
 
     @app.get("/")
     def dashboard():
@@ -280,6 +291,11 @@ def create_app(db_path: str | None = None) -> Flask:
             by_priority=dict(Counter(t["priority"] for t in tasks)),
             by_sla_flag=dict(Counter(t["sla"]["flag"] for t in tasks)))
 
+    if app.config["DEMO_MODE"]:
+        c = conn()
+        if not db.list_tasks(c):
+            seed_demo(c)
+
     return app
 
 
@@ -288,4 +304,6 @@ if __name__ == "__main__":
     if "--seed" in sys.argv:
         n = seed_demo(db.connect(app.config["DB_PATH"]))
         print(f"Seeded {n} fictional demo tasks.")
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    port = int(os.environ.get("PORT", "5000"))
+    host = "0.0.0.0" if "PORT" in os.environ else "127.0.0.1"
+    app.run(host=host, port=port, debug=False)
