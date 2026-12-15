@@ -43,6 +43,10 @@ Open `http://127.0.0.1:5000`.
 
 For Linux/macOS, activate the environment with `source .venv/bin/activate`.
 
+## Live demo
+
+**Try it:** https://operations-control-tower.onrender.com (read-only, fictional data; free hosting sleeps when idle, first load can take up to about a minute)
+
 ## Live demo mode
 
 Setting `DEMO_MODE=1` runs a read-only demo with fictional seed data only:
